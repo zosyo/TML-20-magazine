@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ти Эм Эл Групп — 20 жил</title>
+<meta name="claude:search" content="Ти Эм Эл Группийн 20 жилийн тусгай дугаар сэтгүүлийг хуудас эргүүлж уншдаг цахим хувилбар. Гар утсанд нэг хуудсаар, том дэлгэцэнд дэлгэсэн хоёр хуудсаар харагдана. Хуруугаар шударч, товчлуур эсвэл гарын сумаар хуудас эргүүлж, давхар товшиж томруулна. Flipbook, digital magazine, page-turn reader.">
+<style>
+:root{--bg:#0f2347;--bg2:#15317f;--ink:#f6f1e7;--or:#f26a21;--gold:#c2a66b;--ar:0.7125}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 40%,var(--bg2),var(--bg) 70%);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 8px;z-index:20}
+.top h1{margin:0;font-size:14px;font-weight:600;letter-spacing:.02em}
+.top h1 small{display:block;font-weight:400;color:#b9c3e4;font-size:12px}
+.top .no{font-variant-numeric:tabular-nums;color:#dfe5f7;font-size:13px;white-space:nowrap}
+.stage{position:fixed;inset:0;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 58px) 12px calc(env(safe-area-inset-bottom) + 78px);touch-action:none}
+.book{position:relative;perspective:2600px;transition:transform .45s ease}
+.half{position:absolute;top:0;height:100%;overflow:hidden;background:#f6f1e7;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.half img,.leaf img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1);z-index:5}
+.leaf .f,.leaf .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#f6f1e7}
+.leaf .b{transform:rotateY(180deg)}
+.leaf .f::after,.leaf .b::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s}
+.leaf .f::after{background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0) 40%)}
+.leaf .b::after{background:linear-gradient(270deg,rgba(0,0,0,.25),rgba(0,0,0,0) 40%)}
+.leaf.turning .f::after,.leaf.turning .b::after{opacity:1}
+.spine{position:absolute;top:0;height:100%;width:28px;margin-left:-14px;pointer-events:none;z-index:6;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.18) 48%,rgba(255,255,255,.12) 52%,rgba(0,0,0,0))}
+.zoomwrap{position:fixed;inset:0;z-index:30;background:#0b1a38;overflow:auto;display:none;touch-action:pan-x pan-y pinch-zoom}
+.zoomwrap img{display:block;width:200%;max-width:none}
+@media (min-width:900px){.zoomwrap img{width:120%;margin:0 auto}}
+.zoomwrap button{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px}
+.bar{position:fixed;inset:auto 0 0;display:flex;align-items:center;gap:10px;padding:10px 14px calc(env(safe-area-inset-bottom) + 14px);z-index:20}
+.bar input{flex:1;accent-color:var(--or);height:44px}
+button{appearance:none;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:var(--ink);font:600 14px/1 inherit;min-width:44px;height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.2)}button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+button.p{background:var(--or)}
+.hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);font-size:12px;color:#c9d2ee;background:rgba(0,0,0,.25);padding:6px 12px;border-radius:999px;transition:opacity .6s;white-space:nowrap}
+.load{position:fixed;inset:0;display:grid;place-items:center;font-size:13px;color:#c9d2ee;z-index:40;background:var(--bg);transition:opacity .4s}
+</style>
+<header class="top"><h1>Ти Эм Эл Групп — 20 жил<small>Тусгай дугаар · 2026</small></h1><div class="no" id="no">1 / 40</div></header>
+<main class="stage" id="stage"><div class="book" id="book"></div></main>
+<div class="hint" id="hint">Шудрах эсвэл товшиж хуудас эргүүлнэ · давхар товшвол томорно</div>
+<nav class="bar">
+  <button id="prev" aria-label="Өмнөх хуудас">‹</button>
+  <input id="seek" type="range" min="1" max="40" value="1" aria-label="Хуудас сонгох">
+  <button id="zoom" aria-label="Томруулах">⤢</button>
+  <button id="next" class="p" aria-label="Дараах хуудас">›</button>
+</nav>
+<div class="zoomwrap" id="zw"><img id="zimg" alt=""><button id="zclose" class="p" aria-label="Хаах">✕</button></div>
+<div class="load" id="load">Ачааллаж байна…</div>
+<script>
+{
+const N = 40, src = i => `p/p-${String(i + 1).padStart(2, '0')}.jpg`;
+const $ = id => document.getElementById(id);
+const book = $('book'), stage = $('stage');
+const cache = [];
+const pre = i => { if (i >= 0 && i < N && !cache[i]) { cache[i] = new Image(); cache[i].src = src(i); } };
+let spread = false, cur = 0, busy = false, W = 0, H = 0;
+// spread views: [ [null,0], [1,2], [3,4] ... [39,null] ]
+const views = () => {
+  if (!spread) return Array.from({ length: N }, (_, i) => [i]);
+  const v = [[null, 0]];
+  for (let i = 1; i < N - 1; i += 2) v.push([i, i + 1]);
+  if (N % 2 === 0) v.push([N - 1, null]);
+  return v;
+};
+let V = [], vi = 0;
+const img = i => i == null ? '' : `<img src="${src(i)}" alt="Хуудас ${i + 1}" draggable="false">`;
+function size() {
+  spread = innerWidth >= 900 && innerWidth / innerHeight > 1.05;
+  const aw = stage.clientWidth - 24, ah = stage.clientHeight - (parseFloat(getComputedStyle(stage).paddingTop) + parseFloat(getComputedStyle(stage).paddingBottom));
+  const ar = 612 / 858.96, cols = spread ? 2 : 1;
+  H = Math.min(ah, aw / (ar * cols)); W = H * ar;
+  book.style.width = W * cols + 'px'; book.style.height = H + 'px';
+  const old = V[vi] ? (V[vi].find(x => x != null)) : 0;
+  V = views(); vi = Math.max(0, V.findIndex(v => v.includes(old)));
+  draw();
+}
+function half(i, side) {
+  const d = document.createElement('div'); d.className = 'half';
+  d.style.width = W + 'px'; d.style.left = (spread && side === 'r' ? W : 0) + 'px';
+  if (i == null) { d.style.visibility = 'hidden'; } else d.innerHTML = img(i);
+  return d;
+}
+function draw() {
+  book.innerHTML = '';
+  const v = V[vi];
+  if (spread) {
+    book.append(half(v[0], 'l'), half(v[1], 'r'));
+    if (v[0] != null && v[1] != null) { const s = document.createElement('div'); s.className = 'spine'; s.style.left = W + 'px'; book.append(s); }
+  } else book.append(half(v[0], 'l'));
+  // the closed book (cover / back) sits in the middle
+  book.style.transform = spread && v[0] == null ? `translateX(${-W / 2}px)` : spread && v[1] == null ? `translateX(${W / 2}px)` : '';
+  const shown = v.filter(x => x != null);
+  $('no').textContent = (shown.length > 1 ? `${shown[0] + 1}–${shown[1] + 1}` : shown[0] + 1) + ' / ' + N;
+  $('seek').value = shown[0] + 1;
+  [-2, -1, 1, 2, 3].forEach(d => { const w = V[vi + d]; if (w) w.forEach(pre); });
+  try { history.replaceState(null, '', '#p' + (shown[0] + 1)); } catch (e) {}
+}
+function turn(dir) {
+  if (busy) return;
+  const to = vi + dir; if (to < 0 || to >= V.length) return;
+  busy = true;
+  const a = V[vi], b = V[to];
+  const leaf = document.createElement('div'); leaf.className = 'leaf';
+  leaf.style.width = W + 'px';
+  if (spread) {
+    // under-layer: the page revealed when the leaf has turned
+    if (dir > 0) {
+      book.querySelectorAll('.half')[1].replaceWith(half(b[1], 'r'));
+      leaf.style.left = W + 'px'; leaf.style.transformOrigin = 'left center';
+      leaf.innerHTML = `<div class="f">${img(a[1])}</div><div class="b">${img(b[0])}</div>`;
+    } else {
+      book.querySelectorAll('.half')[0].replaceWith(half(b[0], 'l'));
+      leaf.style.left = '0px'; leaf.style.transformOrigin = 'right center';
+      leaf.innerHTML = `<div class="f">${img(a[0])}</div><div class="b">${img(b[1])}</div>`;
+    }
+    book.append(leaf);
+    const shift = b[0] == null ? `translateX(${-W / 2}px)` : b[1] == null ? `translateX(${W / 2}px)` : '';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      leaf.classList.add('turning');
+      leaf.style.transform = `rotateY(${dir > 0 ? -180 : 180}deg)`;
+      book.style.transform = shift;
+    }));
+  } else {
+    if (dir > 0) {
+      book.querySelector('.half').replaceWith(half(b[0], 'l'));
+      leaf.style.left = '0px'; leaf.style.transformOrigin = 'left center';
+      leaf.innerHTML = `<div class="f">${img(a[0])}</div><div class="b"></div>`;
+      book.append(leaf);
+      requestAnimationFrame(() => requestAnimationFrame(() => { leaf.classList.add('turning'); leaf.style.transform = 'rotateY(-180deg)'; leaf.style.opacity = '0'; leaf.style.transition = 'transform .65s cubic-bezier(.4,.1,.2,1), opacity .25s .45s'; }));
+    } else {
+      leaf.style.left = '0px'; leaf.style.transformOrigin = 'left center';
+      leaf.style.transform = 'rotateY(-180deg)';
+      leaf.innerHTML = `<div class="f">${img(b[0])}</div><div class="b"></div>`;
+      book.append(leaf);
+      requestAnimationFrame(() => requestAnimationFrame(() => { leaf.classList.add('turning'); leaf.style.transform = 'rotateY(0deg)'; }));
+    }
+  }
+  const done = () => { vi = to; draw(); busy = false; };
+  let fired = false;
+  leaf.addEventListener('transitionend', e => { if (e.propertyName === 'transform' && !fired) { fired = true; done(); } });
+  setTimeout(() => { if (!fired) { fired = true; done(); } }, 900);
+  hideHint();
+}
+function go(page) { // 1-based page
+  V = V.length ? V : views();
+  const k = V.findIndex(v => v.includes(page - 1)); if (k >= 0) { vi = k; draw(); }
+}
+// input
+let sx = 0, sy = 0, st = 0, lastTap = 0;
+stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = Date.now(); });
+stage.addEventListener('pointerup', e => {
+  const dx = e.clientX - sx, dy = e.clientY - sy;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { turn(dx < 0 ? 1 : -1); return; }
+  if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - st < 400) {
+    const now = Date.now();
+    if (now - lastTap < 320) { lastTap = 0; clearTimeout(tapT); openZoom(e); return; }
+    lastTap = now;
+    const r = book.getBoundingClientRect(), x = e.clientX;
+    tapT = setTimeout(() => { if (x > r.left + r.width * 0.5) turn(1); else turn(-1); }, 330);
+  }
+});
+let tapT;
+$('prev').onclick = () => turn(-1);
+$('next').onclick = () => turn(1);
+$('seek').oninput = e => go(+e.target.value);
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); if (e.key === 'Escape') closeZoom(); });
+function openZoom(e) {
+  const v = V[vi]; let i = v.find(x => x != null);
+  if (spread && e && e.clientX) { const r = book.getBoundingClientRect(); if (v[1] != null && e.clientX > r.left + r.width / 2) i = v[1]; else if (v[0] != null) i = v[0]; }
+  $('zimg').src = src(i); $('zw').style.display = 'block'; $('zw').scrollTo(0, 0);
+}
+function closeZoom() { $('zw').style.display = 'none'; }
+$('zoom').onclick = () => openZoom();
+$('zclose').onclick = closeZoom;
+const hideHint = () => { $('hint').style.opacity = '0'; };
+setTimeout(hideHint, 5000);
+addEventListener('resize', () => { clearTimeout(window._rt); window._rt = setTimeout(size, 150); });
+const m0 = /^#p(\d+)$/.exec(location.hash);
+size();
+if (m0) go(+m0[1]);
+addEventListener('hashchange', () => { const m = /^#p(\d+)$/.exec(location.hash); if (m && !busy) { const p = +m[1]; const v = V[vi]; if (!v.includes(p - 1)) go(p); } });
+pre(0); pre(1); pre(2);
+cache[0].onload = () => { $('load').style.opacity = '0'; setTimeout(() => $('load').remove(), 400); };
+setTimeout(() => { const l = $('load'); if (l) l.remove(); }, 4000);
+}
+</script>
+</body>
+</html>
