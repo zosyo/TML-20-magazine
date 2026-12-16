@@ -46,9 +46,10 @@ button.p{background:var(--or)}
 .side.l{left:18px}.side.r{right:18px}.side:disabled{opacity:.25;cursor:default}
 @media (min-width:700px){.side{display:block}}
 .zoomwrap{cursor:zoom-out}.book{cursor:pointer}
+.tr{display:flex;align-items:center;gap:10px}.snd{padding:0;width:44px}.snd .x{display:none}.snd.off .x{display:inline}.snd.off .w{display:none}
 .load{position:fixed;inset:0;display:grid;place-items:center;font-size:13px;color:#c9d2ee;z-index:40;background:var(--bg);transition:opacity .4s}
 </style>
-<header class="top"><h1>Ти Эм Эл Групп — 20 жил<small>Тусгай дугаар · 2026</small></h1><div class="no" id="no">1 / 40</div></header>
+<header class="top"><h1>Ти Эм Эл Групп — 20 жил<small>Тусгай дугаар · 2026</small></h1><div class="tr"><button id="snd" class="snd" aria-label="Дуу унтраах" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="no" id="no">1 / 40</div></div></header>
 <main class="stage" id="stage"><div class="book" id="book"></div></main>
 <button class="side l" id="sl" aria-label="Өмнөх хуудас">‹</button><button class="side r" id="sr" aria-label="Дараах хуудас">›</button>
 <div class="hint" id="hint">Шудрах эсвэл товшиж эргүүлнэ · давхар товшиж эсвэл хоёр хуруугаар томруулна</div>
@@ -111,10 +112,47 @@ function draw() {
   [-2, -1, 1, 2, 3].forEach(d => { const w = V[vi + d]; if (w) w.forEach(pre); });
   try { history.replaceState(null, '', '#p' + (shown[0] + 1)); } catch (e) {}
 }
+
+// page-turn sound (synthesised paper rustle, no audio file)
+let actx = null, soundOn = true;
+try { soundOn = localStorage.getItem('tml-sound') !== 'off'; } catch (e) {}
+const sndBtn = $('snd');
+const paintSnd = () => { sndBtn.classList.toggle('off', !soundOn); sndBtn.setAttribute('aria-pressed', soundOn); sndBtn.setAttribute('aria-label', soundOn ? 'Дуу унтраах' : 'Дуу асаах'); };
+paintSnd();
+sndBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem('tml-sound', soundOn ? 'on' : 'off'); } catch (e) {} paintSnd(); if (soundOn) flipSound(); };
+function flipSound() {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime, dur = 0.55, sr = actx.sampleRate;
+    const buf = actx.createBuffer(1, Math.floor(sr * dur), sr), d = buf.getChannelData(0);
+    // paper noise: crackly white noise with random grain
+    let prev = 0;
+    for (let i = 0; i < d.length; i++) {
+      const crackle = Math.random() < 0.012 ? (Math.random() * 2 - 1) * 1.2 : 0;
+      prev = prev * 0.6 + (Math.random() * 2 - 1) * 0.4;
+      d[i] = prev + crackle;
+    }
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
+    bp.frequency.setValueAtTime(900, t); bp.frequency.linearRampToValueAtTime(3200, t + 0.28); bp.frequency.linearRampToValueAtTime(1600, t + dur);
+    const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 350;
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.35, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.12, t + 0.18);
+    g.gain.exponentialRampToValueAtTime(0.42, t + 0.32);   // the swish as the page lands
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(actx.destination);
+    src.start(t); src.stop(t + dur);
+  } catch (e) {}
+}
 function turn(dir) {
   if (busy) return;
   const to = vi + dir; if (to < 0 || to >= V.length) return;
   busy = true;
+  flipSound();
   const a = V[vi], b = V[to];
   const leaf = document.createElement('div'); leaf.className = 'leaf';
   leaf.style.width = W + 'px';
